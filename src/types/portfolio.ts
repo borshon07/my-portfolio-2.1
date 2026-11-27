@@ -45,6 +45,7 @@ export interface Project {
   image?: string;
   challenges: string[];
   improvements: string[];
+  serverUrl?: string;
   
 }
 
