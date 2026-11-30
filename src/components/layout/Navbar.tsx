@@ -13,7 +13,6 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-  type Variants,
 } from "motion/react";
 import { navItems, personalInfo } from "@/data/portfolioData";
 import { goToSection, PENDING_KEY } from "@/utils/goToSection";
@@ -75,22 +74,6 @@ function FlipLabel({ label, isActive }: { label: string; isActive: boolean }) {
 }
 
 /* ---------- Mobile menu variants ---------- */
-const menuContainer: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } },
-  exit: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
-};
-
-const menuItem: Variants = {
-  hidden: { opacity: 0, rotateX: -70, y: 24 },
-  visible: {
-    opacity: 1,
-    rotateX: 0,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-  exit: { opacity: 0, rotateX: 40, y: -12, transition: { duration: 0.2 } },
-};
 
 export default function Navbar() {
   const reduceMotion = useReducedMotion();
@@ -245,7 +228,7 @@ export default function Navbar() {
 
       {/* Floating 3D navbar */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[padding] duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[padding] duration-300 safe-top ${
           scrolled ? "pt-2.5" : "pt-4"
         }`}
       >
@@ -280,10 +263,10 @@ export default function Navbar() {
                 handleNav(e, "#hero");
                 setIsOpen(false);
               }}
-              className="group relative flex items-center gap-3 pl-1 text-fg transition-colors hover:text-accent-fg"
+              className="group relative flex min-w-0 items-center gap-2.5 sm:gap-3 pl-1 text-fg transition-colors hover:text-accent-fg"
             >
               <CubeLogo reduceMotion={reduceMotion} />
-              <span className="font-semibold tracking-tight text-sm sm:text-base">
+              <span className="truncate max-w-[7.5rem] min-[400px]:max-w-[11rem] sm:max-w-none font-semibold tracking-tight text-sm sm:text-base">
                 {personalInfo.name}
               </span>
               <span className="hidden sm:inline text-[10px] font-mono uppercase tracking-widest text-muted pl-3 border-l border-line">
@@ -328,7 +311,7 @@ export default function Navbar() {
             </nav>
 
             {/* Right side */}
-            <div className="relative flex items-center gap-2">
+            <div className="relative flex shrink-0 items-center gap-1 sm:gap-2">
               <ThemeToggle />
 
               {/* 3D key-style CTA */}
@@ -375,7 +358,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden fixed inset-0 z-40 bg-canvas/97 backdrop-blur-2xl px-6 pt-28 pb-10 flex flex-col justify-between overflow-y-auto"
+            className="lg:hidden fixed inset-0 z-40 bg-canvas/97 backdrop-blur-2xl px-5 sm:px-6 pt-24 sm:pt-28 pb-[max(2.5rem,env(safe-area-inset-bottom))] flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain h-dvh"
           >
             <div
               aria-hidden
@@ -386,11 +369,7 @@ export default function Navbar() {
               }}
             />
 
-            <motion.nav
-              variants={menuContainer}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
+            <nav
               style={{ perspective: 800 }}
               className="relative flex flex-col gap-3"
             >
@@ -401,8 +380,13 @@ export default function Navbar() {
                 return (
                   <motion.div
                     key={item.href}
-                    variants={menuItem}
-                    style={{ transformOrigin: "top center" }}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.1 + i * 0.07,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
                     <Link
                       href={resolve(item.href)}
@@ -410,7 +394,7 @@ export default function Navbar() {
                         handleNav(e, item.href);
                         setIsOpen(false);
                       }}
-                      className={`flex items-center justify-between py-4 px-5 rounded-2xl border text-lg font-semibold tracking-tight transition-colors ${
+                      className={`flex items-center justify-between py-3.5 sm:py-4 px-4 sm:px-5 rounded-2xl border text-base sm:text-lg font-semibold tracking-tight transition-colors ${
                         isActive
                           ? "border-accent/50 bg-accent/10 text-accent-fg"
                           : "border-line bg-surface text-fg hover:border-accent/40"
@@ -431,7 +415,7 @@ export default function Navbar() {
                   </motion.div>
                 );
               })}
-            </motion.nav>
+            </nav>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}

@@ -97,7 +97,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 py-24 sm:py-32 px-6 md:px-12 max-w-6xl mx-auto w-full"
+      className="scroll-mt-24 py-20 sm:py-32 px-5 sm:px-6 md:px-12 max-w-6xl mx-auto w-full"
     >
       <motion.div
         initial="hidden"
@@ -105,7 +105,7 @@ export default function Contact() {
         viewport={defaultViewport}
         variants={container}
         onMouseMove={handleCardMove}
-        className="theme-inverse relative rounded-3xl bg-surface border border-line p-8 ..."
+        className="theme-inverse relative overflow-hidden rounded-3xl bg-surface border border-line p-6 sm:p-10 md:p-14"
       >
         {/* Static ambient glow */}
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
@@ -147,9 +147,9 @@ export default function Contact() {
             variants={item}
             className="text-base sm:text-lg text-muted leading-relaxed mb-10 max-w-2xl font-normal"
           >
-            Whether you are looking for a dedicated web developer for your team, have an
-            open-source project to collaborate on, or just want to discuss modern frontend
-            architecture—my inbox is always open.
+            Whether you are looking for a dedicated web developer for your team,
+            have an open-source project to collaborate on, or just want to
+            discuss modern frontend architecture—my inbox is always open.
           </motion.p>
 
           {/* Action bar */}
@@ -164,7 +164,7 @@ export default function Contact() {
               onMouseMove={handleMagnetMove}
               onMouseLeave={handleMagnetLeave}
               whileTap={{ scale: 0.95 }}
-              className="group inline-flex items-center justify-center gap-2.5 bg-accent hover:bg-accent-hover text-on-accent font-bold text-xs uppercase tracking-wider px-8 py-4 rounded-full transition-colors duration-300 shadow-xl shadow-accent/25 hover:shadow-accent/40"
+              className="group inline-flex items-center justify-center gap-2.5 bg-accent hover:bg-accent-hover text-on-accent font-bold text-xs uppercase tracking-wider px-6 sm:px-8 py-4 rounded-full transition-colors duration-300 shadow-xl shadow-accent/25 hover:shadow-accent/40"
             >
               <Mail className="w-4 h-4" />
               <span>Send an Email</span>
@@ -175,7 +175,7 @@ export default function Contact() {
             <button
               onClick={handleCopyEmail}
               aria-label="Copy email address to clipboard"
-              className="inline-flex items-center justify-center gap-2 bg-surface-3 hover:bg-surface-4 text-fg border border-line hover:border-accent/50 px-6 py-4 rounded-full text-xs font-mono transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex min-w-0 items-center justify-center gap-2 bg-surface-3 hover:bg-surface-4 text-fg border border-line hover:border-accent/50 px-5 sm:px-6 py-4 rounded-full text-[11px] min-[400px]:text-xs font-mono transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -193,7 +193,9 @@ export default function Contact() {
                   )}
                 </motion.span>
               </AnimatePresence>
-              <span className={copied ? "text-accent-fg font-medium" : ""}>
+              <span
+                className={`truncate ${copied ? "text-accent-fg font-medium" : ""}`}
+              >
                 {copied ? "Copied to Clipboard!" : EMAIL}
               </span>
             </button>
@@ -203,7 +205,7 @@ export default function Contact() {
           {(personalInfo.phone || whatsappHref) && (
             <motion.div
               variants={item}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10 sm:mb-12"
             >
               {personalInfo.phone && (
                 <a
@@ -214,7 +216,9 @@ export default function Contact() {
                     <Phone className="w-4 h-4" />
                   </span>
                   <span className="flex flex-col">
-                    <span className="text-[11px] font-mono text-muted">Phone</span>
+                    <span className="text-[11px] font-mono text-muted">
+                      Phone
+                    </span>
                     <span className="text-sm font-mono text-fg">
                       {personalInfo.phone}
                     </span>
@@ -234,7 +238,9 @@ export default function Contact() {
                     <MessageCircle className="w-4 h-4" />
                   </span>
                   <span className="flex flex-col">
-                    <span className="text-[11px] font-mono text-muted">WhatsApp</span>
+                    <span className="text-[11px] font-mono text-muted">
+                      WhatsApp
+                    </span>
                     <span className="text-sm font-mono text-fg inline-flex items-center gap-1.5">
                       Chat on WhatsApp
                       <ArrowUpRight className="w-3.5 h-3.5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -256,7 +262,7 @@ export default function Contact() {
             </div>
 
             {/* Social links */}
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.platform}

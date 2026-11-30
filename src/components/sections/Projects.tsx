@@ -41,13 +41,13 @@ function ProjectRow({
   const rotateX = useTransform(
     scrollYProgress,
     [0, 1],
-    [reduceMotion ? 0 : 20, 0],
+    [reduceMotion ? 0 : 12, 0],
   );
-  const y = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : 90, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : 50, 0]);
   const scale = useTransform(
     scrollYProgress,
     [0, 1],
-    [reduceMotion ? 1 : 0.92, 1],
+    [reduceMotion ? 1 : 0.95, 1],
   );
   const opacity = useTransform(scrollYProgress, [0, 0.55], [0, 1]);
 
@@ -85,13 +85,13 @@ function ProjectRow({
         transformPerspective: 1400,
         transformOrigin: "center bottom",
       }}
-      className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+      className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center pt-6 sm:pt-0"
     >
       {/* Big outline number */}
       <span
         aria-hidden
         style={{ WebkitTextStroke: "1px var(--line-strong)" }}
-        className={`pointer-events-none select-none absolute -top-10 sm:-top-14 text-[6rem] sm:text-[9rem] leading-none font-extrabold text-transparent ${
+        className={`pointer-events-none select-none absolute -top-8 sm:-top-14 text-[4.5rem] sm:text-[9rem] leading-none font-extrabold text-transparent ${
           flip ? "right-0 lg:left-auto lg:right-4" : "left-0 lg:left-4"
         }`}
       >
@@ -261,7 +261,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-24 py-24 sm:py-32 px-6 md:px-12 max-w-6xl mx-auto w-full"
+      className="scroll-mt-24 py-20 sm:py-32 px-5 sm:px-6 md:px-12 max-w-6xl mx-auto w-full"
     >
       <motion.div
         initial="hidden"
@@ -292,7 +292,7 @@ export default function Projects() {
         </p>
       </motion.div>
 
-      <div className="flex flex-col gap-28 sm:gap-36">
+      <div className="flex flex-col gap-20 sm:gap-36">
         {projects.map((project, index) => (
           <ProjectRow
             key={project.id}
@@ -308,7 +308,7 @@ export default function Projects() {
         whileInView="visible"
         viewport={defaultViewport}
         variants={fadeInUp}
-        className="mt-28 p-6 sm:p-7 rounded-2xl bg-surface-2 border border-line flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl"
+        className="mt-20 sm:mt-28 p-5 sm:p-7 rounded-2xl bg-surface-2 border border-line flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xl"
       >
         <div className="flex items-center gap-3 text-sm text-muted">
           <FolderGit2 className="w-5 h-5 text-accent-fg shrink-0" />
@@ -321,7 +321,7 @@ export default function Projects() {
           href="https://github.com/borshon07"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-fg hover:text-accent-fg px-5 py-2.5 rounded-xl bg-surface-3 hover:bg-surface-4 border border-line hover:border-accent/50 transition-all shrink-0 active:scale-95 shadow-sm"
+          className="group inline-flex w-full sm:w-auto justify-center items-center gap-2 text-xs font-mono uppercase tracking-wider text-fg hover:text-accent-fg px-5 py-3 rounded-xl bg-surface-3 hover:bg-surface-4 border border-line hover:border-accent/50 transition-all shrink-0 active:scale-95 shadow-sm"
         >
           <span>Explore GitHub</span>
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

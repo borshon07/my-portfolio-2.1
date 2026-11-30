@@ -1,12 +1,14 @@
 "use client";
 
 import React, {
+  useCallback,
   useEffect,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useSpring,
@@ -15,31 +17,54 @@ import {
   type MotionValue,
 } from "motion/react";
 
-const emptySubscribe = () => () => {};
+/* =====================================================================
+   Settings
+   ===================================================================== */
+const BOLT = "#8fd8ff"; // bijlir rong (holud chaile #ffe14d)
 
 const INTERACTIVE =
   "a, button, [role='button'], input, textarea, select, summary, [data-cursor]";
 
-// Ei attribute thaka element (ba tar vitore) e cursor morph/grow kore na,
-// shudhu chhoto dot hoye thake. Jemon flip card, jekhane text porte hoy.
+// Ei attribute thaka element e cursor choto thake (jemon flip card)
 const IGNORE = "[data-cursor-ignore]";
 
-const IDLE_SIZE = 22;
-const SNAP_PADDING = 8;
+const HAMMER_H = 38; // hammer er height (px)
+const HAMMER_W = HAMMER_H / 2;
 
-// Head-er pichone trail blob gulo (boro theke choto)
+// Hammer er pichone spark trail
 const TRAIL = [
-  { size: 18, stiffness: 260, damping: 26 },
-  { size: 15, stiffness: 200, damping: 25 },
-  { size: 12, stiffness: 150, damping: 24 },
-  { size: 9, stiffness: 110, damping: 23 },
-  { size: 6, stiffness: 80, damping: 22 },
+  { size: 8, stiffness: 320, damping: 26 },
+  { size: 6, stiffness: 240, damping: 25 },
+  { size: 5, stiffness: 170, damping: 24 },
+  { size: 3.5, stiffness: 120, damping: 23 },
 ];
 
-type Mode = "idle" | "snap" | "grow";
+/* =====================================================================
+   Touch device e cursor off (media query bodlale auto update)
+   ===================================================================== */
+const FINE_QUERY = "(hover: hover) and (pointer: fine)";
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-/* ---------- Trail blob ---------- */
-function TrailBlob({
+const subscribeMedia = (cb: () => void) => {
+  const queries = [
+    window.matchMedia(FINE_QUERY),
+    window.matchMedia(MOTION_QUERY),
+  ];
+  queries.forEach((q) => q.addEventListener("change", cb));
+  return () => queries.forEach((q) => q.removeEventListener("change", cb));
+};
+
+const getFinePointer = () =>
+  window.matchMedia(FINE_QUERY).matches &&
+  !window.matchMedia(MOTION_QUERY).matches;
+
+type Mode = "idle" | "hover" | "ignore";
+type Burst = { id: number; x: number; y: number };
+
+/* =====================================================================
+   Spark trail
+   ===================================================================== */
+function Spark({
   x,
   y,
   size,
@@ -54,12 +79,12 @@ function TrailBlob({
   damping: number;
   visible: boolean;
 }) {
-  const sx = useSpring(x, { stiffness, damping, mass: 0.6 });
-  const sy = useSpring(y, { stiffness, damping, mass: 0.6 });
+  const sx = useSpring(x, { stiffness, damping, mass: 0.5 });
+  const sy = useSpring(y, { stiffness, damping, mass: 0.5 });
   const left = useTransform(sx, (v) => v - size / 2);
   const top = useTransform(sy, (v) => v - size / 2);
 
-  // Window-e dhukle blob gulo kone theke ure ashbe na, sorasori jump korbe
+  // Window e dhukle spark gulo sorasori jump kore
   useEffect(() => {
     if (visible) {
       sx.jump(x.get());
@@ -68,94 +93,160 @@ function TrailBlob({
   }, [visible, sx, sy, x, y]);
 
   return (
-    <motion.div
-      className="absolute top-0 left-0 rounded-full bg-accent"
-      style={{ width: size, height: size, x: left, y: top }}
+    <motion.span
+      className="absolute left-0 top-0 rounded-full"
+      style={{
+        width: size,
+        height: size,
+        x: left,
+        y: top,
+        background: BOLT,
+        boxShadow: `0 0 ${size * 2.2}px ${BOLT}`,
+      }}
     />
   );
 }
 
+/* =====================================================================
+   Hammer (preloader er moto original design)
+   ===================================================================== */
+function HammerIcon() {
+  return (
+    <svg
+      viewBox="0 0 120 240"
+      style={{ width: HAMMER_W, height: HAMMER_H }}
+      className="overflow-visible"
+    >
+      <defs>
+        <linearGradient id="cursorHamHead" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f2f6f9" />
+          <stop offset="50%" stopColor="#9aa7b1" />
+          <stop offset="100%" stopColor="#47515a" />
+        </linearGradient>
+      </defs>
+      <rect x="52" y="0" width="16" height="160" rx="6" fill="#2a2420" />
+      <rect x="48" y="30" width="24" height="8" rx="3" fill="#6b5a45" />
+      <rect
+        x="8"
+        y="150"
+        width="104"
+        height="80"
+        rx="10"
+        fill="url(#cursorHamHead)"
+        stroke="#0d1115"
+        strokeWidth="6"
+      />
+      <rect
+        x="20"
+        y="162"
+        width="80"
+        height="10"
+        rx="4"
+        fill="#ffffff"
+        opacity="0.35"
+      />
+      <path
+        d="M60 178 L48 200 L62 200 L56 222 L76 192 L62 192 Z"
+        fill={BOLT}
+      />
+    </svg>
+  );
+}
+
+/* =====================================================================
+   Click e bijli + shockwave
+   ===================================================================== */
+function StrikeBurst({ x, y }: { x: number; y: number }) {
+  return (
+    <div className="absolute left-0 top-0" style={{ transform: `translate(${x}px, ${y}px)` }}>
+      {/* Shockwave ring */}
+      <motion.span
+        className="absolute left-0 top-0 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
+        style={{ borderColor: BOLT }}
+        initial={{ opacity: 0.9, scale: 0.2 }}
+        animate={{ opacity: 0, scale: 2.4 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      />
+
+      {/* Upor theke bijli */}
+      <svg
+        viewBox="0 0 40 90"
+        className="absolute h-[90px] w-10 -translate-x-1/2 -translate-y-full"
+        style={{ filter: `drop-shadow(0 0 6px ${BOLT})` }}
+      >
+        <motion.path
+          d="M24 0 L14 30 L26 32 L10 62 L20 64 L18 90"
+          fill="none"
+          stroke={BOLT}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 1 }}
+          animate={{ pathLength: 1, opacity: [1, 1, 0] }}
+          transition={{ duration: 0.3, times: [0, 0.6, 1] }}
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* =====================================================================
+   Cursor
+   ===================================================================== */
 export default function CustomCursor() {
   const isFinePointer = useSyncExternalStore(
-    emptySubscribe,
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(pointer: fine)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    subscribeMedia,
+    getFinePointer,
     () => false
   );
 
   const [isVisible, setIsVisible] = useState(false);
   const [mode, setMode] = useState<Mode>("idle");
   const [pressed, setPressed] = useState(false);
+  const [bursts, setBursts] = useState<Burst[]>([]);
 
-  // Raw mouse position (center dot er jonno)
+  const modeRef = useRef<Mode>("idle");
+  const burstId = useRef(0);
+
   const mouseX = useMotionValue(-200);
   const mouseY = useMotionValue(-200);
 
-  // Blob er target (mouse ba snap kora element)
-  const targetX = useMotionValue(-200);
-  const targetY = useMotionValue(-200);
-  const targetW = useMotionValue(IDLE_SIZE);
-  const targetH = useMotionValue(IDLE_SIZE);
-  const targetR = useMotionValue(IDLE_SIZE / 2);
+  // Hammer position
+  const sx = useSpring(mouseX, { stiffness: 650, damping: 42, mass: 0.5 });
+  const sy = useSpring(mouseY, { stiffness: 650, damping: 42, mass: 0.5 });
 
-  // Head spring
-  const sx = useSpring(targetX, { stiffness: 520, damping: 38, mass: 0.6 });
-  const sy = useSpring(targetY, { stiffness: 520, damping: 38, mass: 0.6 });
-  const sw = useSpring(targetW, { stiffness: 300, damping: 28 });
-  const sh = useSpring(targetH, { stiffness: 300, damping: 28 });
-  const sr = useSpring(targetR, { stiffness: 300, damping: 28 });
-
-  const headX = useTransform([sx, sw], ([x, w]: number[]) => x - w / 2);
-  const headY = useTransform([sy, sh], ([y, h]: number[]) => y - h / 2);
-
-  // Speed onujayi liquid er moto stretch / squash
+  // Mouse speed onujayi hammer tilt kore
   const vx = useVelocity(sx);
-  const vy = useVelocity(sy);
-  const rawStretchX = useTransform([vx, vy], ([a, b]: number[]) => {
-    const fx = Math.min(Math.abs(a) / 3000, 0.55);
-    const fy = Math.min(Math.abs(b) / 3000, 0.55);
-    return 1 + fx - fy * 0.45;
-  });
-  const rawStretchY = useTransform([vx, vy], ([a, b]: number[]) => {
-    const fx = Math.min(Math.abs(a) / 3000, 0.55);
-    const fy = Math.min(Math.abs(b) / 3000, 0.55);
-    return 1 + fy - fx * 0.45;
-  });
-  const stretchX = useSpring(rawStretchX, { stiffness: 400, damping: 30 });
-  const stretchY = useSpring(rawStretchY, { stiffness: 400, damping: 30 });
+  const tiltRaw = useTransform(vx, [-1800, 1800], [-28, 28]);
+  const tilt = useSpring(tiltRaw, { stiffness: 260, damping: 20 });
+  const rotate = useTransform(tilt, (v) => v - 32);
 
-  // Center dot
-  const dotX = useTransform(mouseX, (v) => v - 2);
-  const dotY = useTransform(mouseY, (v) => v - 2);
-
-  const snapEl = useRef<HTMLElement | null>(null);
-  const snapRadius = useRef(0);
-  const modeRef = useRef<Mode>("idle");
-
-  // Native cursor hide (globals.css e kichu likhte hobe na)
+  // Native cursor hide
   useEffect(() => {
     if (!isFinePointer) return;
     const style = document.createElement("style");
-    style.setAttribute("data-liquid-cursor", "");
+    style.setAttribute("data-thor-cursor", "");
     style.textContent = "*, *::before, *::after { cursor: none !important; }";
     document.head.appendChild(style);
     return () => style.remove();
   }, [isFinePointer]);
 
-  // Window-e dhukle head o sorasori jump kore
+  // Window e dhukle hammer sorasori jump kore
   useEffect(() => {
     if (isVisible) {
-      sx.jump(targetX.get());
-      sy.jump(targetY.get());
+      sx.jump(mouseX.get());
+      sy.jump(mouseY.get());
     }
-  }, [isVisible, sx, sy, targetX, targetY]);
+  }, [isVisible, sx, sy, mouseX, mouseY]);
+
+  const addBurst = useCallback((x: number, y: number) => {
+    const id = ++burstId.current;
+    setBursts((b) => [...b.slice(-3), { id, x, y }]);
+    setTimeout(() => setBursts((b) => b.filter((i) => i.id !== id)), 650);
+  }, []);
 
   useEffect(() => {
     if (!isFinePointer) return;
-
-    const mouse = { x: -200, y: -200 };
 
     const applyMode = (next: Mode) => {
       if (modeRef.current !== next) {
@@ -164,47 +255,9 @@ export default function CustomCursor() {
       }
     };
 
-    const updateTarget = () => {
-      const el = snapEl.current;
-
-      if (el && el.isConnected && modeRef.current === "snap") {
-        const r = el.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const w = r.width + SNAP_PADDING * 2;
-        const h = r.height + SNAP_PADDING * 2;
-
-        // Element-er center-e boshe, mouse er dike halka tane (magnetic)
-        targetX.set(cx + (mouse.x - cx) * 0.12);
-        targetY.set(cy + (mouse.y - cy) * 0.12);
-        targetW.set(w);
-        targetH.set(h);
-        targetR.set(
-          Math.min(snapRadius.current + SNAP_PADDING, Math.min(w, h) / 2)
-        );
-        return;
-      }
-
-      targetX.set(mouse.x);
-      targetY.set(mouse.y);
-
-      if (modeRef.current === "grow") {
-        targetW.set(54);
-        targetH.set(54);
-        targetR.set(27);
-      } else {
-        targetW.set(IDLE_SIZE);
-        targetH.set(IDLE_SIZE);
-        targetR.set(IDLE_SIZE / 2);
-      }
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+    const handleMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      updateTarget();
       setIsVisible(true);
     };
 
@@ -212,58 +265,44 @@ export default function CustomCursor() {
       const target = e.target as HTMLElement | null;
       const el = target?.closest<HTMLElement>(INTERACTIVE) ?? null;
 
-      // Interactive na, ba "data-cursor-ignore" element (jemon flip card):
-      // blob chhoto dot-i thake, text dhake na
-      if (!el || el.closest(IGNORE)) {
-        snapEl.current = null;
-        applyMode("idle");
-        updateTarget();
-        return;
-      }
-
-      const r = el.getBoundingClientRect();
-      const tooBig = r.width > 420 || r.height > 160;
-
-      if (tooBig) {
-        snapEl.current = null;
-        applyMode("grow");
-      } else {
-        snapEl.current = el;
-        snapRadius.current =
-          parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-        applyMode("snap");
-      }
-      updateTarget();
+      if (target?.closest(IGNORE)) return applyMode("ignore");
+      applyMode(el ? "hover" : "idle");
     };
 
-    const handleScroll = () => updateTarget();
+    const handleDown = (e: MouseEvent) => {
+      setPressed(true);
+      addBurst(e.clientX, e.clientY);
+    };
+    const handleUp = () => setPressed(false);
     const handleLeave = () => setIsVisible(false);
     const handleEnter = () => setIsVisible(true);
-    const handleDown = () => setPressed(true);
-    const handleUp = () => setPressed(false);
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mousemove", handleMove, { passive: true });
     window.addEventListener("mouseover", handleOver, { passive: true });
-    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("mousedown", handleDown);
     window.addEventListener("mouseup", handleUp);
     document.addEventListener("mouseleave", handleLeave);
     document.addEventListener("mouseenter", handleEnter);
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseover", handleOver);
-      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousedown", handleDown);
       window.removeEventListener("mouseup", handleUp);
       document.removeEventListener("mouseleave", handleLeave);
       document.removeEventListener("mouseenter", handleEnter);
     };
-  }, [isFinePointer, mouseX, mouseY, targetX, targetY, targetW, targetH, targetR]);
+  }, [isFinePointer, mouseX, mouseY, addBurst]);
 
   if (!isFinePointer) return null;
 
-  const gooOpacity = mode === "snap" ? 0.2 : mode === "grow" ? 0.5 : 1;
+  const hammerScale = pressed
+    ? 0.82
+    : mode === "hover"
+      ? 1.3
+      : mode === "ignore"
+        ? 0.75
+        : 1;
 
   return (
     <div
@@ -271,39 +310,13 @@ export default function CustomCursor() {
       className="pointer-events-none fixed inset-0 z-[200] transition-opacity duration-200"
       style={{ opacity: isVisible ? 1 : 0 }}
     >
-      {/* Gooey filter definition */}
-      <svg width="0" height="0" className="absolute">
-        <defs>
-          <filter
-            id="liquid-goo"
-            colorInterpolationFilters="sRGB"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
-          >
-            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Liquid layer: trail + head ek sathe merge hoy */}
-      <motion.div
-        className="absolute inset-0"
-        style={{ filter: "url(#liquid-goo)" }}
-        animate={{ opacity: gooOpacity }}
-        transition={{ duration: 0.25 }}
-      >
-        {TRAIL.map((t, i) => (
-          <TrailBlob
+      {/* Spark trail */}
+      {mode !== "ignore" &&
+        TRAIL.map((t, i) => (
+          <Spark
             key={i}
-            x={targetX}
-            y={targetY}
+            x={mouseX}
+            y={mouseY}
             size={t.size}
             stiffness={t.stiffness}
             damping={t.damping}
@@ -311,43 +324,60 @@ export default function CustomCursor() {
           />
         ))}
 
-        <motion.div
-          className="absolute top-0 left-0 bg-accent"
+      {/* Link/button e hover: bijli ring */}
+      <motion.div
+        className="absolute left-0 top-0"
+        style={{ x: sx, y: sy }}
+      >
+        <motion.span
+          className="absolute -left-6 -top-6 h-12 w-12 rounded-full border border-dashed"
           style={{
-            x: headX,
-            y: headY,
-            width: sw,
-            height: sh,
-            borderRadius: sr,
-            scaleX: stretchX,
-            scaleY: stretchY,
+            borderColor: BOLT,
+            boxShadow: `0 0 14px ${BOLT}66, inset 0 0 10px ${BOLT}33`,
           }}
-          animate={{ scale: pressed ? 0.78 : 1 }}
-          transition={{ type: "spring", stiffness: 500, damping: 28 }}
+          initial={false}
+          animate={{
+            opacity: mode === "hover" ? 1 : 0,
+            scale: mode === "hover" ? 1 : 0.4,
+            rotate: mode === "hover" ? 360 : 0,
+          }}
+          transition={{
+            opacity: { duration: 0.2 },
+            scale: { duration: 0.2 },
+            rotate: {
+              duration: 4,
+              repeat: mode === "hover" ? Infinity : 0,
+              ease: "linear",
+            },
+          }}
         />
       </motion.div>
 
-      {/* Crisp outline: snap korle element er chardike ring */}
-      <motion.div
-        className="absolute top-0 left-0 border border-accent/70"
-        style={{
-          x: headX,
-          y: headY,
-          width: sw,
-          height: sh,
-          borderRadius: sr,
-        }}
-        animate={{ opacity: mode === "snap" ? 1 : 0 }}
-        transition={{ duration: 0.2 }}
-      />
+      {/* Hammer */}
+      <motion.div className="absolute left-0 top-0" style={{ x: sx, y: sy }}>
+        <div
+          style={{
+            marginLeft: -HAMMER_W / 2,
+            marginTop: -HAMMER_H * 0.79,
+            filter: `drop-shadow(0 0 7px ${BOLT}) drop-shadow(0 2px 3px rgba(0,0,0,0.6))`,
+          }}
+        >
+          <motion.div
+            style={{ rotate, transformOrigin: "50% 79%" }}
+            animate={{ scale: hammerScale }}
+            transition={{ type: "spring", stiffness: 500, damping: 26 }}
+          >
+            <HammerIcon />
+          </motion.div>
+        </div>
+      </motion.div>
 
-      {/* Precise center dot */}
-      <motion.div
-        className="absolute top-0 left-0 w-1 h-1 rounded-full bg-fg"
-        style={{ x: dotX, y: dotY }}
-        animate={{ scale: mode === "idle" ? 1 : 0 }}
-        transition={{ duration: 0.15 }}
-      />
+      {/* Click e bijli */}
+      <AnimatePresence>
+        {bursts.map((b) => (
+          <StrikeBurst key={b.id} x={b.x} y={b.y} />
+        ))}
+      </AnimatePresence>
     </div>
   );
 }

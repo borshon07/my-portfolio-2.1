@@ -54,7 +54,7 @@ function Block({
       whileInView="visible"
       viewport={defaultViewport}
       variants={fadeInUp}
-      className="p-6 sm:p-8 rounded-2xl bg-surface border border-line shadow-xl shadow-black/20"
+      className="p-5 sm:p-8 rounded-2xl bg-surface border border-line shadow-xl shadow-black/20"
     >
       <h2 className="flex items-center gap-3 text-lg sm:text-xl font-semibold text-fg tracking-tight mb-5">
         <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-surface-3 border border-line-strong text-accent-fg">
@@ -102,7 +102,7 @@ export default function ProjectDetail({
   const hasNav = prev.id !== project.id;
 
   return (
-    <main className="pt-28 sm:pt-36 pb-24 px-6 md:px-12 max-w-6xl mx-auto w-full">
+    <main className="pt-24 sm:pt-36 pb-20 sm:pb-24 px-5 sm:px-6 md:px-12 max-w-6xl mx-auto w-full">
       {/* Header */}
       <motion.div variants={container} initial="hidden" animate="visible">
         <motion.div variants={item}>
@@ -115,7 +115,10 @@ export default function ProjectDetail({
           </Link>
         </motion.div>
 
-        <motion.div variants={item} className="flex flex-wrap items-center gap-3 mb-4">
+        <motion.div
+          variants={item}
+          className="flex flex-wrap items-center gap-3 mb-4"
+        >
           <span className="text-xs font-mono text-accent-fg uppercase tracking-widest font-semibold">
             {project.eyebrow || "Web Application"}
           </span>
@@ -132,7 +135,7 @@ export default function ProjectDetail({
 
         <motion.h1
           variants={item}
-          className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-fg leading-[1.1] mb-5"
+          className="text-[1.75rem] min-[400px]:text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-fg leading-[1.1] mb-5 break-words"
         >
           {project.title}
         </motion.h1>
@@ -144,13 +147,16 @@ export default function ProjectDetail({
           {project.tagline}
         </motion.p>
 
-        <motion.div variants={item} className="flex flex-wrap items-center gap-3 mb-12">
+        <motion.div
+          variants={item}
+          className="flex flex-wrap items-center gap-3 mb-12"
+        >
           {project.liveUrl ? (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-on-accent text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full shadow-[0_4px_0_var(--accent-deep)] hover:shadow-[0_3px_0_var(--accent-deep)] hover:translate-y-px active:shadow-[0_0_0_var(--accent-deep)] active:translate-y-1 transition-all duration-150"
+              className="group inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-accent hover:bg-accent-hover text-on-accent text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full shadow-[0_4px_0_var(--accent-deep)] hover:shadow-[0_3px_0_var(--accent-deep)] hover:translate-y-px active:shadow-[0_0_0_var(--accent-deep)] active:translate-y-1 transition-all duration-150"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Live Project</span>
@@ -171,7 +177,7 @@ export default function ProjectDetail({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 bg-surface-2 hover:bg-surface-4 text-fg border border-line hover:border-accent/60 text-xs font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors active:scale-95"
+              className="group inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-surface-2 hover:bg-surface-4 text-fg border border-line hover:border-accent/60 text-xs font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors active:scale-95"
             >
               <GithubIcon className="w-4 h-4 text-accent-fg" />
               <span>GitHub Repository</span>
@@ -180,7 +186,11 @@ export default function ProjectDetail({
         </motion.div>
 
         {/* Hero image (3D tilt) */}
-        <motion.div variants={item} style={{ perspective: 1200 }} className="mb-14">
+        <motion.div
+          variants={item}
+          style={{ perspective: 1200 }}
+          className="mb-14"
+        >
           <motion.div
             ref={frameRef}
             onMouseMove={handleMove}
@@ -193,7 +203,7 @@ export default function ProjectDetail({
               style={{ transform: "translateZ(-40px)" }}
               className="absolute -inset-4 rounded-3xl bg-gradient-to-b from-accent/20 via-accent/5 to-transparent blur-2xl pointer-events-none"
             />
-            <div className="relative p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl bg-surface border border-line shadow-2xl shadow-black/50">
+            <div className="relative p-2 sm:p-3 rounded-2xl sm:rounded-3xl bg-surface border border-line shadow-2xl shadow-black/50">
               <ProjectVisual
                 project={project}
                 priority

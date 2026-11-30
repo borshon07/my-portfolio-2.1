@@ -11,11 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Download, Eye, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
-import {
-  BrandIcon,
-  brandFor,
-  brandSurface,
-} from "@/components/ui/BrandIcon";
+import { BrandIcon, brandFor, brandSurface } from "@/components/ui/BrandIcon";
 import {
   AnimatePresence,
   motion,
@@ -115,7 +111,7 @@ function RoleSwap({ reduceMotion }: { reduceMotion: boolean | null }) {
   }, [reduceMotion]);
 
   return (
-    <span className="relative inline-block h-5 min-w-[13rem] overflow-hidden align-bottom">
+    <span className="relative inline-block h-5 w-[11.5rem] sm:w-[13rem] overflow-hidden align-bottom">
       <AnimatePresence initial={false}>
         <motion.span
           key={ROLES[i]}
@@ -165,7 +161,7 @@ function Magnetic({
       style={{ x: sx, y: sy }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="inline-block"
+      className="inline-block max-sm:block max-sm:w-full"
     >
       {children}
     </motion.div>
@@ -315,7 +311,7 @@ export default function Hero() {
       lx.set(((e.clientX - rect.left) / rect.width) * 100);
       ly.set(((e.clientY - rect.top) / rect.height) * 100);
     },
-    [lx, ly, reduceMotion]
+    [lx, ly, reduceMotion],
   );
 
   /* ---------- 3D tilt portrait ---------- */
@@ -351,7 +347,7 @@ export default function Hero() {
       id="hero"
       ref={sectionRef}
       onMouseMove={handleSectionMove}
-      className="relative min-h-[94vh] flex flex-col justify-between pt-28 sm:pt-32 pb-10 px-6 md:px-12 max-w-6xl mx-auto w-full overflow-hidden"
+      className="relative isolate min-h-[100svh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-32 pb-8 sm:pb-10 px-5 sm:px-6 md:px-12 max-w-6xl mx-auto w-full overflow-hidden"
     >
       {/* Background: cursor light */}
       <motion.div
@@ -388,7 +384,7 @@ export default function Hero() {
       />
 
       {/* Main grid */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center py-6 sm:py-8">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-12 items-center py-4 sm:py-8">
         {/* Left: text */}
         <motion.div
           style={reduceMotion ? undefined : { y: textY, opacity: textOpacity }}
@@ -428,19 +424,22 @@ export default function Hero() {
             custom={0.15}
             initial="hidden"
             animate={state}
-            className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-5"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5"
           >
             <span className="text-xl sm:text-2xl font-semibold tracking-tight text-fg">
               {personalInfo.name}
             </span>
-            <span aria-hidden className="h-px w-8 bg-line-strong" />
+            <span
+              aria-hidden
+              className="hidden sm:block h-px w-8 bg-line-strong"
+            />
             <span className="text-sm font-mono text-accent-fg">
               <RoleSwap reduceMotion={reduceMotion} />
             </span>
           </motion.div>
 
           {/* Headline */}
-          <h1 className="text-[2.5rem] sm:text-5xl md:text-6xl 2xl:text-7xl font-extrabold tracking-tight leading-[1.04] mb-6 sm:mb-8 flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-0">
+          <h1 className="text-[2rem] min-[400px]:text-[2.5rem] sm:text-5xl md:text-6xl 2xl:text-7xl font-extrabold tracking-tight leading-[1.04] mb-6 sm:mb-8 flex flex-wrap gap-x-2.5 sm:gap-x-4 gap-y-0">
             {HEADLINE.map((w, i) => (
               <span key={w.text} className="relative inline-block">
                 <span className="inline-block overflow-hidden pb-[0.15em] -mb-[0.15em]">
@@ -507,18 +506,20 @@ export default function Hero() {
             custom={0.85}
             initial="hidden"
             animate={state}
-            className="flex flex-wrap items-center gap-4 sm:gap-5"
+            className="flex flex-wrap items-center gap-3 sm:gap-5"
           >
-            <Magnetic>
-              <Link
-                href="#projects"
-                onClick={(e) => scrollToSection(e, "#projects")}
-                className="group inline-flex items-center gap-2.5 bg-accent hover:bg-accent-hover text-on-accent font-bold text-xs uppercase tracking-wider px-7 py-4 rounded-full transition-colors duration-300 active:scale-95 shadow-lg shadow-accent/25"
-              >
-                <span>Explore Projects</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
-            </Magnetic>
+            <div className="w-full sm:w-auto [&>div]:w-full sm:[&>div]:w-auto">
+              <Magnetic>
+                <Link
+                  href="#projects"
+                  onClick={(e) => scrollToSection(e, "#projects")}
+                  className="group flex w-full sm:inline-flex sm:w-auto items-center justify-center gap-2.5 bg-accent hover:bg-accent-hover text-on-accent font-bold text-xs uppercase tracking-wider px-7 py-4 rounded-full transition-colors duration-300 active:scale-95 shadow-lg shadow-accent/25"
+                >
+                  <span>Explore Projects</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </Link>
+              </Magnetic>
+            </div>
 
             <Magnetic strength={0.2}>
               <Link
@@ -571,7 +572,7 @@ export default function Hero() {
             custom={1}
             initial="hidden"
             animate={state}
-            className="relative z-20 mt-7 flex items-center gap-3"
+            className="relative z-20 mt-7 flex flex-wrap items-center gap-x-3 gap-y-3"
           >
             <span className="text-[11px] font-mono uppercase tracking-widest text-muted">
               Find me on
@@ -598,7 +599,7 @@ export default function Hero() {
                 : { opacity: 0, scale: 0.94, y: 30 }
             }
             transition={{ duration: 0.9, delay: ready ? 0.3 : 0, ease: EASE }}
-            className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[370px]"
+            className="relative w-full max-w-[240px] min-[400px]:max-w-[280px] sm:max-w-[340px] lg:max-w-[370px]"
             style={{ perspective: 1100 }}
           >
             <motion.div
@@ -622,7 +623,11 @@ export default function Hero() {
                   aria-hidden
                   style={{ z: -30 }}
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                  transition={{
+                    duration: 40,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
                   className="absolute -inset-8 rounded-full border border-dashed border-accent/25 pointer-events-none"
                 />
               )}
@@ -733,30 +738,43 @@ export default function Hero() {
                 aria-hidden={copy === 1}
                 className="flex shrink-0 items-center gap-10 pr-10"
               >
-                {TECH.map((name) => (
-                  <li
-                    key={name}
-                    className="flex items-center gap-10 whitespace-nowrap text-sm font-mono uppercase tracking-widest text-muted"
-                  >
-                    {name}
-                    <span className="h-1 w-1 rounded-full bg-accent" />
-                  </li>
-                ))}
+                {TECH.map((name) => {
+                  const brand = brandFor(name);
+                  return (
+                    <li key={name} className="flex items-center gap-10">
+                      <span
+                        title={name}
+                        className="group/tech flex items-center rounded-xl border border-line bg-surface-2/80 p-1.5 transition-colors duration-300 hover:border-accent/60"
+                      >
+                        <span
+                          style={brandSurface(brand)}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-transform duration-300 group-hover/tech:scale-105"
+                        >
+                          <BrandIcon brand={brand} className="h-5 w-5" />
+                        </span>
+                        <span className="max-w-0 overflow-hidden whitespace-nowrap text-xs font-mono uppercase tracking-widest text-fg opacity-0 transition-all duration-300 group-hover/tech:ml-2.5 group-hover/tech:mr-1.5 group-hover/tech:max-w-[9rem] group-hover/tech:opacity-100">
+                          {name}
+                        </span>
+                      </span>
+                      <span className="h-1 w-1 rounded-full bg-accent" />
+                    </li>
+                  );
+                })}
               </ul>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-3">
           <Link
             href="#projects"
             onClick={(e) => scrollToSection(e, "#projects")}
-            className="group inline-flex items-center gap-2 text-xs font-mono text-muted hover:text-accent-fg transition-colors"
+            className="group inline-flex min-w-0 items-center gap-2 text-[11px] sm:text-xs font-mono text-muted hover:text-accent-fg transition-colors"
           >
-            <span>
+            <span className="truncate">
               {projects.length} projects · {LIVE_COUNT} live demos
             </span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
 
           <Link

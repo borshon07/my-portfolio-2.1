@@ -25,7 +25,10 @@ const cubeFaces = [
 
 function CubeLogo({ reduceMotion }: { reduceMotion: boolean | null }) {
   return (
-    <span className="relative inline-block w-5 h-5" style={{ perspective: 200 }}>
+    <span
+      className="relative inline-block w-5 h-5"
+      style={{ perspective: 200 }}
+    >
       <motion.span
         className="absolute inset-0 block"
         style={{ transformStyle: "preserve-3d", rotateX: -25 }}
@@ -92,18 +95,18 @@ export default function Footer() {
   const currentYear = useSyncExternalStore(
     emptySubscribe,
     () => new Date().getFullYear(),
-    () => 2026
+    () => 2026,
   );
 
   return (
-    <footer className="theme-inverse relative w-full bg-sunken border-t border-line/80 pt-20 pb-10 px-6 md:px-12 mt-12 overflow-hidden">
+    <footer className="theme-inverse relative w-full bg-sunken border-t border-line/80 pt-16 sm:pt-20 pb-[max(2.5rem,env(safe-area-inset-bottom))] px-5 sm:px-6 md:px-12 mt-12 overflow-hidden">
       <div
         aria-hidden
         className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
       />
       <div
         aria-hidden
-        className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-accent/8 rounded-full blur-3xl pointer-events-none"
+        className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[300px] bg-accent/8 rounded-full blur-3xl pointer-events-none"
       />
 
       <motion.div
@@ -116,7 +119,7 @@ export default function Footer() {
         {/* Row 1: call to action */}
         <motion.div
           variants={item}
-          className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-line-soft"
+          className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 sm:pb-12 border-b border-line-soft"
         >
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-3">
@@ -133,15 +136,15 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-2xl sm:text-3xl text-fg font-light leading-snug">
-              Have a project in mind? Let&apos;s talk about how I can help bring it
-              to life.
+              Have a project in mind? Let&apos;s talk about how I can help bring
+              it to life.
             </p>
           </div>
 
           <Link
             href={resolve("#contact")}
             onClick={(e) => handleNav(e, "#contact")}
-            className="group self-start md:self-auto inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-on-accent text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full shadow-[0_4px_0_var(--accent-deep)] hover:shadow-[0_3px_0_var(--accent-deep)] hover:translate-y-px active:shadow-[0_0_0_var(--accent-deep)] active:translate-y-1 transition-all duration-150"
+            className="group w-full sm:w-auto justify-center md:self-auto inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-on-accent text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full shadow-[0_4px_0_var(--accent-deep)] hover:shadow-[0_3px_0_var(--accent-deep)] hover:translate-y-px active:shadow-[0_0_0_var(--accent-deep)] active:translate-y-1 transition-all duration-150"
           >
             <span>Start a Conversation</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

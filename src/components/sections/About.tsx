@@ -41,7 +41,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
    ===================================================================== */
 
 const intro =
-  "I'm a Full-Stack Web Developer passionate about building modern, scalable, and user-focused web applications. My work focuses on connecting intuitive frontend experiences with reliable backend systems to create meaningful digital products.";
+  "I'm a MERB-Stack Web Developer passionate about building modern, scalable, and user-focused web applications. My work focuses on connecting intuitive frontend experiences with reliable backend systems to create meaningful digital products.";
 
 const foundation =
   "My technical foundation includes JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, and Better Auth. Beyond coding, I'm interested in API and database design, client-server architecture, AI-driven engineering workflows, and the overall product development process.";
@@ -193,7 +193,7 @@ const hobbies: Hobby[] = [
 
 /* Stats real data theke ashe, kono number banano na */
 const SKILL_COUNT = new Set(
-  skillCategories.flatMap((c) => c.skills.map((s) => s.name))
+  skillCategories.flatMap((c) => c.skills.map((s) => s.name)),
 ).size;
 
 const STATS = [
@@ -246,7 +246,10 @@ function StackCube() {
     if (!dragging.current) return;
     rotY.set(rotY.get() + (e.clientX - last.current.x) * 0.6);
     rotX.set(
-      Math.max(-70, Math.min(70, rotX.get() - (e.clientY - last.current.y) * 0.4))
+      Math.max(
+        -70,
+        Math.min(70, rotX.get() - (e.clientY - last.current.y) * 0.4),
+      ),
     );
     last.current = { x: e.clientX, y: e.clientY };
   };
@@ -264,7 +267,7 @@ function StackCube() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={defaultViewport}
       transition={{ duration: 0.7, ease: EASE }}
-      className="relative mb-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-lg shadow-black/10"
+      className="relative mb-8 overflow-hidden rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-lg shadow-black/10"
     >
       <div
         aria-hidden
@@ -288,7 +291,7 @@ function StackCube() {
         onPointerUp={onUp}
         onPointerCancel={onUp}
         style={{ perspective: 900, touchAction: "pan-y" }}
-        className="relative flex h-60 items-center justify-center"
+        className="relative flex h-52 sm:h-60 items-center justify-center"
       >
         <motion.div
           style={{
@@ -466,7 +469,7 @@ function Journey() {
                 viewport={defaultViewport}
                 transition={{ duration: 0.6, ease: EASE }}
               >
-                <div className="rounded-2xl border border-line bg-surface p-5 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50">
+                <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50">
                   <span className="mb-1 block text-[10px] font-mono uppercase tracking-wider text-accent-fg">
                     {item.step}
                   </span>
@@ -545,7 +548,7 @@ function FlipCard({
             setFlipped((v) => !v);
           }
         }}
-        className="relative h-44 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+        className="relative h-48 sm:h-44 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
       >
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
@@ -571,7 +574,7 @@ function FlipCard({
           {/* Back */}
           <div
             style={{ ...face, transform: "rotateY(180deg)" }}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl border border-accent/50 bg-tint px-5 text-center shadow-lg shadow-accent/10"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-3 sm:gap-3 rounded-2xl border border-accent/50 bg-tint px-3 sm:px-5 text-center shadow-lg shadow-accent/10"
           >
             <Icon className="h-4 w-4 text-accent-fg" />
             <p className="text-xs leading-relaxed text-fg/85">{text}</p>
@@ -641,7 +644,7 @@ function HobbyCard({ hobby, index }: { hobby: Hobby; index: number }) {
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="group relative h-full rounded-2xl border border-line bg-surface p-6 shadow-lg shadow-black/10 transition-colors duration-300 hover:border-accent/50"
+        className="group relative h-full rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-lg shadow-black/10 transition-colors duration-300 hover:border-accent/50"
       >
         {/* Brand glow (hover e) */}
         <span
@@ -691,7 +694,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-6 py-24 sm:py-32 md:px-12"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-6 sm:py-32 md:px-12"
     >
       {/* Section header */}
       <motion.div
@@ -809,9 +812,9 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={defaultViewport}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
-                className="rounded-2xl border border-line bg-surface p-4 transition-colors duration-300 hover:border-accent/50 sm:p-5"
+                className="rounded-2xl border border-line bg-surface p-3 transition-colors duration-300 hover:border-accent/50 sm:p-5"
               >
-                <div className="font-display text-4xl text-fg sm:text-5xl">
+                <div className="font-display text-3xl text-fg sm:text-5xl">
                   <CountUp to={stat.value} />
                 </div>
                 <div className="mt-1 text-[10px] font-mono uppercase tracking-wider text-muted sm:text-[11px]">
@@ -943,7 +946,7 @@ export default function About() {
           </span>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4 lg:grid-cols-4">
           {hobbies.map((hobby, i) => (
             <HobbyCard key={hobby.title} hobby={hobby} index={i} />
           ))}
@@ -957,7 +960,7 @@ export default function About() {
           transition={{ duration: 0.7, ease: EASE }}
           className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-xl shadow-black/10 transition-colors duration-300 hover:border-accent/50 sm:p-10"
         >
-          <p className="max-w-3xl font-display text-3xl italic leading-snug text-fg sm:text-4xl">
+          <p className="max-w-3xl font-display text-2xl italic leading-snug text-fg min-[400px]:text-3xl sm:text-4xl">
             <span className="text-accent-fg">&ldquo;</span>
             {belief.quote}
             <span className="text-accent-fg">&rdquo;</span>

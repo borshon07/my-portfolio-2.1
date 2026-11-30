@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { DM_Serif_Display, Manrope, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/ui/CustomCursor";
@@ -8,9 +8,8 @@ import Preloader from "@/components/ui/Preloader";
 import CinemaOpen from "@/components/ui/CinemaOpen";
 
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
@@ -21,13 +20,15 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
+
+
 
 const themeScript = `
 (function () {
@@ -42,12 +43,12 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-    title: "Borshon Roy — Full-Stack Web Developer",
+  title: "Borshon Roy — MERN-Stack Web Developer",
   description:
-    "Portfolio of Borshon Roy, a full-stack web developer building modern, scalable web applications with React, Next.js, Node.js and MongoDB.",
+    "Portfolio of Borshon Roy, a MERN-Stack web developer building modern, scalable web applications with React, Next.js, Node.js and MongoDB.",
   keywords: [
     "Borshon Roy",
-    "Full-Stack Developer",
+    "MERN-Stack Developer",
     "React",
     "Next.js",
     "Node.js",
@@ -58,9 +59,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Borshon Roy" }],
   creator: "Borshon Roy",
   openGraph: {
-    title: "Borshon Roy — Full-Stack Web Developer",
+    title: "Borshon Roy — MERN-Stack Web Developer",
     description:
-       "Full-stack web developer building modern, scalable web applications.",
+      "MERN-Stack web developer building modern, scalable web applications.",
     type: "website",
     locale: "en_US",
   },
@@ -71,6 +72,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -82,20 +84,23 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} scroll-smooth dark`}
+      className={`${manrope.variable} ${geistMono.variable} ${dmSerif.variable} scroll-smooth dark`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen bg-canvas text-fg antialiased selection:bg-accent selection:text-on-accent flex flex-col">
-        {/* baki ager moto */}
-
         <Preloader />
         <CinemaOpen />
         <CustomCursor />
+        {/* <TownLayer /> */}
         <Navbar />
-        <div className="flex-1 w-full flex flex-col">{children}</div>
-        <Footer />
+        <div className="relative z-10 flex-1 w-full flex flex-col">
+          {children}
+        </div>
+        <div className="relative z-10 town-veil">
+          <Footer />
+        </div>
       </body>
     </html>
   );

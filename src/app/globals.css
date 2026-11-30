@@ -19,10 +19,10 @@
   --line-soft: #dce7f1;
   --line: #cbdae8;
   --line-strong: #b4c8db;
-  --fg: #0b1f3a;
-  --muted: #4a6178;
+  --fg: #081a33;
+  --muted: #3d546a;
   --accent: #0891b2;
-  --accent-fg: #0e7490;
+  --accent-fg: #0b6b86;
   --accent-hover: #0aa5c8;
   --accent-deep: #0a5f78;
   --on-accent: #04182b;
@@ -69,7 +69,8 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-deep: var(--accent-deep);
   --color-on-accent: var(--on-accent);
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
 }
 
 /* =====================================================================
@@ -90,7 +91,7 @@ html.dark {
 body {
   background-color: var(--canvas);
   color: var(--fg);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
@@ -182,9 +183,6 @@ body {
     radial-gradient(560px circle at 12% 18%, rgb(var(--accent-rgb) / 0.1), transparent 62%),
     radial-gradient(640px circle at 58% 92%, rgb(var(--accent-rgb) / 0.07), transparent 62%);
 }
-/* =====================================================================
-   CINEMATIC
-   ===================================================================== */
 
 /* Film grain: shudhu transform animate hoy, tai GPU te halka */
 .film-grain {
@@ -251,6 +249,87 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
+    animation: none;
+  }
+}
+/* =====================================================================
+   RESPONSIVE FIXES
+   ===================================================================== */
+
+/* Horizontal scroll bondho (film-grain, orbs, marquee er jonno) */
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* Notch / home-indicator safe area */
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+/* Touch device e hover-only effect off */
+@media (hover: none) {
+  .marquee:hover .marquee-track,
+  .credits-wrap:hover .credits-roll {
+    animation-play-state: running;
+  }
+}
+
+/* Choto screen e film grain halka (performance + overflow) */
+@media (max-width: 640px) {
+  .film-grain {
+    inset: 0;
+    opacity: 0.03;
+    animation: none;
+  }
+}
+
+/* Ekdom choto phone (<=360px) */
+@media (max-width: 360px) {
+  html {
+    font-size: 15px;
+  }
+}
+/* Film strip sprocket scroll */
+.sprocket-track {
+  animation: sprocket-move 7s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.sprocket-track-rev {
+  animation-direction: reverse;
+}
+
+.group:hover .sprocket-track {
+  animation-play-state: running;
+}
+
+/* Touch device e hover nai, tai dhire dhire nijei chole */
+@media (hover: none) {
+  .sprocket-track {
+    animation-duration: 16s;
+    animation-play-state: running;
+  }
+}
+
+@keyframes sprocket-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprocket-track {
     animation: none;
   }
 }

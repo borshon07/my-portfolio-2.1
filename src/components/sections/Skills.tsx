@@ -279,7 +279,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 mx-auto w-full max-w-6xl px-6 py-24 sm:py-32 md:px-12"
+      className="scroll-mt-24 mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 sm:py-32 md:px-12"
     >
       {/* Section header */}
       <motion.div
@@ -315,7 +315,7 @@ export default function Skills() {
       <div
         role="tablist"
         aria-label="Filter skills by category"
-        className="mb-10 flex w-fit max-w-full flex-nowrap gap-1.5 overflow-x-auto rounded-full border border-line bg-canvas p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mb-8 sm:mb-10 flex w-fit max-w-full flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain rounded-full border border-line bg-canvas p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {categories.map((category) => {
           const isActive = activeTab === category;
@@ -354,7 +354,7 @@ export default function Skills() {
       </div>
 
       {/* Skills grid: prothom card (Frontend) duita column jure boro */}
-      <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {displayed.map((group, i) => (
             <SkillCard
@@ -368,7 +368,7 @@ export default function Skills() {
             />
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </section>
   );
 }
