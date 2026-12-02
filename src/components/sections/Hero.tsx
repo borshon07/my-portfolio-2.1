@@ -537,7 +537,7 @@ export default function Hero() {
               <div className="inline-flex items-stretch rounded-full bg-surface-2 border border-line hover:border-accent/60 transition-colors duration-300 overflow-hidden">
                 <a
                   href={personalInfo.resumeUrl}
-                  download
+                  download="Borshon-Roy-Resume.pdf"
                   className="group inline-flex items-center gap-2 pl-6 pr-4 py-4 text-xs font-semibold uppercase tracking-wider text-fg hover:text-accent-fg hover:bg-surface-3 transition-colors active:scale-95"
                 >
                   <Download className="w-4 h-4 text-accent-fg transition-transform duration-300 group-hover:translate-y-0.5" />

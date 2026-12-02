@@ -20,7 +20,7 @@ export const personalInfo: PersonalInfo = {
   email: "borshonroy73@gmail.com",
   location: "Bangladesh",
   isAvailableForWork: true,
-  resumeUrl: "/resume/Borshon_Roy_Web_Developer_Intern_Resume.pdf",
+  resumeUrl: "/resume/Borshon-Roy-Resume.pdf",
   phone: "+880 1540-600072",
   whatsapp: "+880 1311-950753",
 };
