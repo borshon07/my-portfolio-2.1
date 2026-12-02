@@ -8,11 +8,11 @@ import {
 
 export const personalInfo: PersonalInfo = {
   name: "Borshon Roy",
-  title: "Full-Stack Web Developer",
-  eyebrow: "FULL-STACK DEVELOPER",
+  title: "MERN-Stack Web Developer",
+  eyebrow: "MERN-STACK DEVELOPER",
   headline: "Turning ideas into digital experiences.",
   supportingText:
-    "I'm a full-stack web developer building modern, scalable, and user-focused web applications, from intuitive interfaces to reliable backends.",
+    "I'm a MERN-Stack web developer building modern, scalable, and user-focused web applications, from intuitive interfaces to reliable backends.",
   bioParagraphs: [
     "I am an emerging web developer driven by the craft of turning concepts into intuitive digital interfaces. With a strong commitment to clean code, semantic structure, and accessible user experiences, I focus on building responsive web applications that feel natural to use.",
     "My current focus is on deepening my modern frontend and full-stack capabilities with TypeScript, Next.js (App Router), and Tailwind CSS. I prioritize thoughtful problem-solving, continuous learning, and crafting details that bridge visual design with robust code.",
@@ -96,7 +96,7 @@ export const skillCategories: SkillCategory[] = [
     description:
       "Applying problem-solving skills and modern development practices to build practical applications.",
     skills: [
-      { name: "Full-Stack Application Development", level: "Active" },
+      { name: "MERN-Stack Application Development", level: "Active" },
       { name: "AI Mindset & Engineering", level: "Active" },
       { name: "Product Development", level: "Active" },
       { name: "Problem Solving", level: "Active" },

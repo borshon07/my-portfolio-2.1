@@ -182,7 +182,7 @@ Deployed on [Vercel](https://vercel.com). To deploy your own copy:
 
 ## Contact
 
-**Borshon Roy**, Full-Stack Web Developer, Bangladesh
+**Borshon Roy**, MERN-Stack Web Developer, Bangladesh
 
 - Portfolio: [borshon-roy-2-1.vercel.app](https://borshon-roy-2-1.vercel.app/)
 - Email: borshonroy73@gmail.com

@@ -57,7 +57,7 @@ function useIntroReady() {
    Data
    ===================================================================== */
 const ROLES = [
-  "Full-Stack Developer",
+  "MERN-Stack Developer",
   "React & Next.js Builder",
   "API & Database Design",
   "Always Learning",

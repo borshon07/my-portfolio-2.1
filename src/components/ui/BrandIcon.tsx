@@ -58,7 +58,7 @@ const BRANDS: Brand[] = [
   { match: /api design/i, slugs: [], color: "#A855F7", fallback: Plug },
   { match: /database design/i, slugs: [], color: "#14B8A6", fallback: Database },
   { match: /client-server/i, slugs: [], color: "#6366F1", fallback: Network },
-  { match: /full-stack/i, slugs: [], color: "#EC4899", fallback: Layers },
+  { match: /MERN-Stack/i, slugs: [], color: "#EC4899", fallback: Layers },
   { match: /ai mindset/i, slugs: [], color: "#8B5CF6", fallback: Brain },
   { match: /product/i, slugs: [], color: "#F43F5E", fallback: Rocket },
   { match: /problem/i, slugs: [], color: "#EAB308", fallback: Puzzle },

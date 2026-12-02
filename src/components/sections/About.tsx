@@ -41,7 +41,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
    ===================================================================== */
 
 const intro =
-  "I'm a MERB-Stack Web Developer passionate about building modern, scalable, and user-focused web applications. My work focuses on connecting intuitive frontend experiences with reliable backend systems to create meaningful digital products.";
+  "I'm a MERN-Stack Web Developer passionate about building modern, scalable, and user-focused web applications. My work focuses on connecting intuitive frontend experiences with reliable backend systems to create meaningful digital products.";
 
 const foundation =
   "My technical foundation includes JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, and Better Auth. Beyond coding, I'm interested in API and database design, client-server architecture, AI-driven engineering workflows, and the overall product development process.";
