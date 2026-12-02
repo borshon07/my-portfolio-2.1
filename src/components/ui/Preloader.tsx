@@ -14,7 +14,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const HEADER_LEFT = "PORTFOLIO / 2026";
 const HEADER_RIGHT = "BUILDING FOR THE WEB";
-const SUBTITLE = "FULL-STACK WEB DEVELOPER";
+const SUBTITLE = "MERN-STACK WEB DEVELOPER";
 const FOOTER_LEFT = "DESIGN · DEVELOP · BUILD";
 
 /* BR er bhitore ei code gulo likha hobe (space dewa jabe na, hole ফাঁক hoye jay) */
