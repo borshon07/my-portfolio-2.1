@@ -7,7 +7,6 @@ import "./globals.css";
 import Preloader from "@/components/ui/Preloader";
 import CinemaOpen from "@/components/ui/CinemaOpen";
 
-
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
@@ -27,8 +26,6 @@ const dmSerif = DM_Serif_Display({
   style: ["normal", "italic"],
   display: "swap",
 });
-
-
 
 const themeScript = `
 (function () {
@@ -58,6 +55,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Borshon Roy" }],
   creator: "Borshon Roy",
+  verification: {
+    google: '<meta name="google-site-verification" content="MXwFHBqlSkrVNiSdDFRLBZzQpIbVB-Mg_yjozEmpKJw" />', 
+  },
   openGraph: {
     title: "Borshon Roy — MERN-Stack Web Developer",
     description:
